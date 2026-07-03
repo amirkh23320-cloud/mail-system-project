@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>کارتابل نامه‌ها</title>
+    <style>
+        body { font-family: Tahoma, sans-serif; margin: 20px; background: #f0f2f5; }
+        .container { display: flex; gap: 20px; }
+        .box { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); flex: 1; }
+        input, textarea { width: 95%; padding: 8px; margin: 10px 0; }
+        button { padding: 10px 20px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        .letter-item { border-bottom: 1px solid #ddd; padding: 10px 0; }
+    </style>
+</head>
+<body>
+    <h2>پنل کارتابل نامه ها</h2>
+    <button onclick="logout()" style="background:#dc3545; margin-bottom: 20px;">خروج</button>
+    <div class="container">
+        <div class="box">
+            <h3>ارسال نامه جدید</h3>
+            <input type="text" id="receiver" placeholder="نام کاربری گیرنده">
+            <input type="text" id="subject" placeholder="موضوع">
+            <textarea id="body" rows="5" placeholder="متن نامه"></textarea>
+            <input type="file" id="fileInput">
+            <button onclick="sendLetter()">ارسال نامه</button>
+        </div>
+        <div class="box">
+            <h3>نامه‌های دریافتی (کارتابل)</h3>
+            <button onclick="loadInbox()" style="background:#007bff;">بروزرسانی لیست</button>
+            <div id="inboxList"></div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+    <script>
+        if(!localStorage.getItem("token")) { window.location.href = "index.html"; }
+        else { loadInbox(); }
+    </script>
+</body>
+</html>
